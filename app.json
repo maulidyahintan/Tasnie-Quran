@@ -1,0 +1,86 @@
+{
+  "expo": {
+    "name": "Tasnie Quran",
+    "slug": "tasnie-quran",
+    "scheme": "tasniequran",
+    "version": "2.2.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "id.tasnie.quran",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "id.tasnie.quran",
+      "adaptiveIcon": {
+        "backgroundColor": "#352F53",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Tasnie Quran",
+      "lang": "id"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "root": "./src/app"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#28284A"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Tasnie Quran memakai mikrofon untuk menyimak bacaan Al-Qur'an Anda.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Tasnie Quran memakai mikrofon untuk menyimak bacaan Al-Qur'an Anda.",
+          "speechRecognitionPermission": "Tasnie Quran mengenali kata yang Anda baca untuk mencocokkannya dengan ayat.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Tasnie Quran memakai lokasi untuk menghitung waktu shalat dan arah kiblat. Lokasi tidak dikirim ke mana pun."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#453A72"
+        }
+      ],
+      "./plugins/withBackupRules",
+      "expo-sharing",
+      "expo-document-picker"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
